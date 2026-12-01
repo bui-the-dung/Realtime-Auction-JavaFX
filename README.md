@@ -2,18 +2,20 @@
 
 # Auction System
 
-**A real-time online auction platform built with JavaFX, Java sockets and MySQL, with an AI chatbot and ML-based auto-approval of auction requests.**
+**A real-time online auction platform built with JavaFX, Java sockets, and MySQL, with an AI chatbot and ML-based auto-approval of auction requests.**
 
-![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-25-blue)
-![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?logo=mysql&logoColor=white)
-![Maven](https://img.shields.io/badge/Maven-multi--module-C71A36?logo=apachemaven&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
-![License: MIT](https://img.shields.io/badge/License-MIT-green)
+![Java](https://img.shields.io/badge/Java-25-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![JavaFX](https://img.shields.io/badge/JavaFX-25-007396?style=flat-square)
+![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Maven](https://img.shields.io/badge/Maven-multi--module-C71A36?style=flat-square&logo=apachemaven&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 
-<sub>Built by **Nguyễn Hữu Hùng**, **Tô Bảo Hân**, **Bùi Thế Dũng** and **Đặng Đức Anh**.</sub>
+<sub>Built by **Nguyễn Hữu Hùng**, **Tô Bảo Hân**, **Bùi Thế Dũng**, and **Đặng Đức Anh**.</sub>
 
 </div>
+
+---
 
 ## Table of Contents
 
@@ -37,19 +39,19 @@
 Auction System is a university project for the *Advanced Programming* course (Object-Oriented Design). It simulates a complete online auction: sellers create auction sessions, an admin (or an ML model) approves them, bidders join auction rooms and place bids in real time, and the server closes each session and settles the money automatically.
 
 | Part | Technology | Responsibility |
-|---|---|---|
+| :--- | :--- | :--- |
 | **Client** | JavaFX 25, FXML, CSS | Login, lobby, auction room, dashboards |
 | **Server** | Java sockets (port 5000), HikariCP, DAO layer | Business logic, bidding, timers, broadcasting |
 | **Database** | MySQL 8.0+ (`aivien`), SQL schema script | Persistent storage of users, items, auctions, bids, transactions |
 | **AI** | Python, scikit-learn | Support chatbot and logistic-regression auto-approval |
 
-The guiding principle of the whole system is: **the client displays and sends requests; the server validates, decides and broadcasts.** The server is the single source of truth.
+> **Guiding principle:** The client displays and sends requests; the server validates, decides, and broadcasts. **The server is the single source of truth.**
 
 ## Features
 
 ### Everyone
-- Registration, login and logout
-- Forgot-password flow with e-mail reset
+- Registration, login, and logout
+- Forgot-password flow with email reset
 - Personal account management
 - Transaction history
 - AI chatbot that answers usage questions
@@ -84,25 +86,25 @@ The guiding principle of the whole system is: **the client displays and sends re
 - Authentication and role-based authorisation
 - Password hashing with **BCrypt** (cost 12)
 - Rate limiting against request spam
-- E-mail notification for password reset
+- Email notification for password reset
 - Connection pooling with **HikariCP**
 - Logging with SLF4J + Logback
 
 ## Tech Stack
 
 | Layer | Technologies |
-|---|---|
+| :--- | :--- |
 | **Language** | Java 25, Python 3.8+, SQL, CSS |
 | **Client UI** | JavaFX 25, FXML, CSS styling |
 | **Networking** | Java Socket (TCP, server port 5000), custom message protocol (DTOs shared via `auction-common`) |
-| **Database** | MySQL 8.0+, JDBC, HikariCP connection pool, DAO pattern, SQL schema script |
+| **Database** | MySQL 8.0+, JDBC, HikariCP connection pool, DAO pattern, SQL schema script (`init_db.sql`) |
 | **Security** | BCrypt password hashing, role-based access control, rate limiting |
 | **AI / ML** | Python chatbot, scikit-learn logistic-regression model (`auction_model.pkl`) |
 | **Build** | Maven (multi-module, wrapper included) |
 | **Logging** | SLF4J + Logback |
 | **Design tools** | StarUML class diagrams, PlantUML overview |
 
-GitHub language breakdown: Java 85.5 %, Python 8 %, CSS 6.5 %. The SQL schema lives in `init_db.sql`.
+GitHub language breakdown: Java 85.5%, Python 8%, CSS 6.5%.
 
 ## Architecture
 
@@ -130,8 +132,8 @@ UI → Controller → Message → Router → Handler → State → Response → 
 The project is split into three Maven modules plus the AI folder:
 
 | Module | Role |
-|---|---|
-| `auction-common` | Models, DTOs and messages shared by client and server |
+| :--- | :--- |
+| `auction-common` | Models, DTOs, and messages shared by client and server |
 | `auction-server` | Socket server, handlers, services, DAOs, configuration, AI integration |
 | `auction-client` | JavaFX application: controllers, FXML views, CSS, session and network code |
 | `Auction_AI` | Python chatbot and auto-approve model training and inference |
@@ -147,7 +149,7 @@ Realtime-Auction-JavaFX/
 ├── auction-common/
 │   └── src/main/java/com/auction/common/
 │       ├── dto/                      # Message, AuctionEndNotificationPayload, AutoBidRequest, ...
-│       └── model/                    # User, AuctionRoom, Item, ...
+│       ├── model/                    # User, AuctionRoom, Item, ...
 │       └── role/                     # UserRole
 ├── auction-server/
 │   └── src/main/
@@ -179,12 +181,12 @@ Realtime-Auction-JavaFX/
 ### Prerequisites
 
 | Tool | Version | Used for |
-|---|---|---|
+| :--- | :--- | :--- |
 | **JDK** | 25 (JDK 17+ may work, but the project is developed on 25) | Compile and run JavaFX 25 |
 | **Maven** | 3.6+ (or the included `mvnw`) | Build |
 | **MySQL** | 8.0+ | Database |
 | **Python** | 3.8+ (3.10+ recommended) | Chatbot and auto-approve |
-| **Git** | any recent | Clone the repository |
+| **Git** | Any recent | Clone the repository |
 
 Verify the installation:
 
@@ -199,7 +201,7 @@ git --version
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/25023189-bit/Realtime-Auction-JavaFX.git
+git clone [https://github.com/bui-the-dung/Realtime-Auction-JavaFX.git](https://github.com/bui-the-dung/Realtime-Auction-JavaFX.git)
 cd Realtime-Auction-JavaFX
 
 # 2. Create the database
@@ -235,15 +237,15 @@ server.port=5000
 ```
 
 | Setup | `server.host` |
-|---|---|
+| :--- | :--- |
 | Client and server on the same machine | `localhost` |
-| Client on another machine in the same LAN | the server machine's IPv4 address (for example `192.168.1.10`, found with `ipconfig`) |
+| Client on another machine in the same LAN | The server machine's IPv4 address (e.g., `192.168.1.10`, found with `ipconfig`) |
 
-`server.port` must match the port the server listens on (5000 in the server entry point).
+`server.port` must match the port the server listens on (`5000` in the server entry point).
 
 ## Running the Application
 
-> **Always start the server first.** The client needs the server for login, rooms and bidding.
+> **Always start the server first.** The client needs the server for login, rooms, and bidding.
 
 ### 1. Start the server
 
@@ -284,7 +286,7 @@ Minimum regression path: `Login → Lobby → Create/approve session → Join ro
 ### Core principles
 
 1. The client displays and sends requests.
-2. The server validates, decides and broadcasts; **server state is the source of truth**.
+2. The server validates, decides, and broadcasts; **server state is the source of truth**.
 3. `auction-common` keeps models and messages identical on both sides.
 4. AI only assists; it never replaces mandatory server-side checks.
 5. Every role may do only what its role allows, and the server re-checks permissions on every request (hiding a button is not enough).
@@ -292,7 +294,7 @@ Minimum regression path: `Login → Lobby → Create/approve session → Join ro
 ### Roles
 
 | Role | Main permissions |
-|---|---|
+| :--- | :--- |
 | **Bidder** | Browse auctions, join rooms, bid, use auto-bid, follow history and remaining time |
 | **Seller** | Create auction requests, manage own sessions, follow session status |
 | **Admin** | Approve or reject sessions, manage users and products, close or cancel sessions, view reports |
@@ -307,65 +309,50 @@ Request created → Pending approval → Running → Ended
 - An ended session accepts no new bids and no new auto-bids; the server rejects any such request.
 - Status changes are broadcast to every client concerned.
 
-### Creating a session
+<details>
+<summary><b>Detailed domain rules & contributor constraints</b> (session creation, bidding, anti-sniping, auto-bid, settlement, AI boundaries)</summary>
+<br>
 
-A request needs the item name, description, category, starting price, start time and end time (plus optional image, bid step and anti-sniping settings). The end time must be after the start time and the starting price must be a valid number. Sellers manage only their own sessions. When AI auto-approve is used, its output is advisory input to the server logic, and the server decides how to use it.
+- **Creating a session:** A request needs the item name, description, category, starting price, start time, and end time (plus optional image, bid step, and anti-sniping settings). The end time must be after the start time and the starting price must be a valid number. Sellers manage only their own sessions. When AI auto-approve is used, its output is advisory input to the server logic, and the server decides how to use it.
+- **Bidding:** A bid is valid only if all of the following hold: the session is running; the user may bid in it; the amount is a valid number greater than the current price and meets the minimum step; the bidder has sufficient funds; the session has not been closed or expired. On a valid bid, the server updates the price and the leader, records the bid, and broadcasts to the room. On an invalid bid, the server rejects it and the state is unchanged.
+- **Anti-sniping:** A valid bid in the final window (30 seconds) extends the session. The extension is limited, applied only by the server, and the new end time is broadcast to the room.
+- **Auto-bid:** A bidder sets a maximum price and an increment. Auto-bids obey every normal bidding rule, never exceed the configured maximum, and are triggered only by the server. Cancelling removes the configuration on the server; the client updates its UI only after the server confirms.
+- **Ending a session:** A session ends when time runs out, the seller or admin closes it, or the system closes it. The server determines the winner (the highest valid bid, or no winner if there were no bids), processes the money, closes the room, and returns users to the lobby.
+- **Chatbot and AI:** The chatbot explains how to use the application (login, browsing, joining a room, bidding, auto-bid, status, and balance). It must not reveal internal protocol details, explain how to fake bids or edit the database, or make business decisions. AI auto-approve receives structured input and returns structured output; it never changes, creates, or deletes sessions on its own, and the system needs a fallback when the AI fails.
+- **Money:** All balance changes happen on the server; the client may show the balance but never decides whether a bid is affordable.
+- **Rules to keep when changing code:**
+  - Do not rename message types without updating client, server, and common.
+  - Do not delete a handler before checking whether the router still calls it.
+  - Do not change `fx:id` or `onAction` in FXML while a controller uses them.
+  - Do not change backend logic only to suit a UI change.
+  - Keep multi-client support and the bidder / seller / admin flows working.
 
-### Bidding
-
-A bid is valid only if all of the following hold: the session is running; the user may bid in it; the amount is a valid number greater than the current price and meets the minimum step; the bidder has sufficient funds; the session has not been closed or expired.
-
-On a valid bid the server updates the price and the leader, records the bid, and broadcasts to the room. On an invalid bid the server rejects it and the state is unchanged.
-
-### Anti-sniping
-
-A valid bid in the final window (30 seconds) extends the session. The extension is limited, applied only by the server, and the new end time is broadcast to the room.
-
-### Auto-bid
-
-A bidder sets a maximum price and an increment. Auto-bids obey every normal bidding rule, never exceed the configured maximum, and are triggered only by the server. Cancelling removes the configuration on the server; the client updates its UI only after the server confirms.
-
-### Ending a session
-
-A session ends when time runs out, the seller or admin closes it, or the system closes it. The server determines the winner (the highest valid bid, or no winner if there were no bids), processes the money, closes the room and returns users to the lobby.
-
-### Chatbot and AI
-
-- The chatbot explains how to use the application (login, browsing, joining a room, bidding, auto-bid, status and balance). It must not reveal internal protocol details, explain how to fake bids or edit the database, or make business decisions.
-- AI auto-approve receives structured input and returns structured output. It never changes, creates or deletes sessions on its own, and the system needs a fallback when the AI fails.
-
-### Money
-
-All balance changes happen on the server; the client may show the balance but never decides whether a bid is affordable.
-
-### Rules to keep when changing code
-
-- Do not rename message types without updating client, server and common.
-- Do not delete a handler before checking whether the router still calls it.
-- Do not change `fx:id` or `onAction` in FXML while a controller uses them.
-- Do not change backend logic only to suit a UI change.
-- Keep multi-client support and the bidder / seller / admin flows working.
+</details>
 
 ## Troubleshooting
 
-Check in this order: environment → build → server → client → AI → network.
+Check in this order: `environment → build → server → client → AI → network`.
+
+<details>
+<summary><b>Common issues and fixes (17 items)</b></summary>
+<br>
 
 | Problem | Likely cause | Fix |
-|---|---|---|
-| `java`, `mvn`, `python` or `git` not recognised | Tool missing or not on `PATH` | Install it (a **JDK**, not only a JRE) and verify with `--version` |
+| :--- | :--- | :--- |
+| `java`, `mvn`, `python`, or `git` not recognised | Tool missing or not on `PATH` | Install it (a **JDK**, not only a JRE) and verify with `--version` |
 | `BUILD FAILURE` | Wrong directory, wrong JDK, missing dependency | Run from the folder containing the root `pom.xml`, check `java --version`, retry `mvn clean package -DskipTests` |
 | `Address already in use` | An old server still holds the port | Windows: `Get-Process java \| Stop-Process -Force`, then restart the server |
 | Client cannot connect | Server not running, wrong `server.host` / `server.port`, firewall, different network | Start the server first, check `client.properties`, allow Java through the firewall |
 | Old behaviour after a code change | Stale JAR or a leftover server process | Kill all Java processes, rebuild with `mvn clean package -DskipTests`, run the new JAR |
 | `LoadException` / `Missing expression` / `Location is not set` | Wrong FXML path or syntax, missing `fx:id` or `onAction` method | Read the file and line in the stack trace, check the controller and resource path |
 | Images or CSS missing | Resource path wrong or not under `src/main/resources` | Fix the path (case-sensitive) and rebuild |
-| Login fails | Server down, wrong credentials, database not running or misconfigured | Check server log, MySQL service and `application.properties` |
+| Login fails | Server down, wrong credentials, database not running or misconfigured | Check server log, MySQL service, and `application.properties` |
 | Wrong screen for a role | Server returned the wrong role, stale session | Log out and in, check the role in the login response |
 | No auctions in the lobby | None created or approved, not started yet, already ended | Create as seller, approve as admin, check times |
-| Cannot join a room or bid | Session not active, bid too low, insufficient balance, wrong role | Check status, remaining time and server log |
+| Cannot join a room or bid | Session not active, bid too low, insufficient balance, wrong role | Check status, remaining time, and server log |
 | Prices not updating between clients | Server does not broadcast to the room, clients in different rooms | Open two clients in one room and check broadcast and `Platform.runLater` |
 | Auto-bid not working or not cancelling | Max price too low, cancel request not sent, stale server | Check the server log, cancel by `userId`, restart the server |
-| Session does not end on time | Server timer not running | Check the scheduler and server clock, broadcast of the end event |
+| Session does not end on time | Server timer not running | Check the scheduler, server clock, and broadcast of the end event |
 | Chatbot or auto-approve not responding | Python or libraries missing, wrong script or JSON path, model file missing | Activate the virtual environment, `pip install -r requirements.txt`, run the script manually, check `auction_model.pkl` |
 | UI frozen | Update from a background thread, no response from server | Use `Platform.runLater`, make sure the server answers success **and** failure |
 | Merge conflicts after `git pull` | Conflicting edits | `git status`, resolve the `<<<<<<<` blocks, `git add .`, commit |
@@ -377,6 +364,8 @@ Get-Process java | Stop-Process -Force
 mvn clean package -DskipTests
 java -jar release\auction-server.jar
 ```
+
+</details>
 
 ## Documentation & Demo
 
@@ -390,16 +379,16 @@ java -jar release\auction-server.jar
 This project was designed and built by a team of four.
 
 | Member | Role | Contributions |
-|---|---|---|
+| :--- | :--- | :--- |
 | **Nguyễn Hữu Hùng** | Core features and AI | Login and registration, AI chatbot, auction creation, balance changes, bidding, session ending, admin permissions |
 | **Tô Bảo Hân** | Networking and server | Network programming, server handling, multithreading, system state management, source-code management |
-| **Bùi Thế Dũng** | Database and quality | Database design (`aivien`), database connectivity, password recovery by e-mail, testing and debugging |
+| [**Bùi Thế Dũng**](https://github.com/bui-the-dung) | Database and quality | Database design (`aivien`), database connectivity, password recovery by email, testing and debugging |
 | **Đặng Đức Anh** | UI/UX | JavaFX interface (login, lobby, room, dashboards) and interface design |
 
-**Course:** Advanced Programming, Object-Oriented Design
-**Repository:** [25023189-bit/Realtime-Auction-JavaFX](https://github.com/25023189-bit/Realtime-Auction-JavaFX)
+**Course:** Advanced Programming, Object-Oriented Design<br>
+**Repository:** [bui-the-dung/Realtime-Auction-JavaFX](https://github.com/bui-the-dung/Realtime-Auction-JavaFX)
 
-Thank you to everyone who contributed ideas, reviews and testing during the project.
+Thank you to everyone who contributed ideas, reviews, and testing during the project.
 
 ## License
 
@@ -409,5 +398,5 @@ Released under the [MIT License](LICENSE).
 
 Ideas and design inspiration came from existing auction and commerce platforms:
 
-- Auction platforms: [BPI Auctions](https://www.bpiauctions.com/), [Namecheap](https://www.namecheap.com/), [DGTS (Ministry of Justice, Vietnam)](https://dgts.moj.gov.vn/), [Dau Gia Viet](https://daugiaviet.vn/home), [eBay](https://www.ebay.com/), [Catawiki](https://www.catawiki.com/en), [DealDash](https://www.dealdash.com/)
-- Social and commerce: Facebook, TikTok, Instagram, Amazon
+- **Auction platforms:** [BPI Auctions](https://www.bpiauctions.com/), [Namecheap](https://www.namecheap.com/), [DGTS (Ministry of Justice, Vietnam)](https://dgts.moj.gov.vn/), [Dau Gia Viet](https://daugiaviet.vn/home), [eBay](https://www.ebay.com/), [Catawiki](https://www.catawiki.com/en), [DealDash](https://www.dealdash.com/)
+- **Social and commerce:** Facebook, TikTok, Instagram, Amazon
