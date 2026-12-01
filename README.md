@@ -11,7 +11,7 @@
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square)](LICENSE)
 
-<sub>Built by **Nguyễn Hữu Hùng**, **Tô Bảo Hân**, **Bùi Thế Dũng**, and **Đặng Đức Anh**.</sub>
+<sub>Built by [**Nguyễn Hữu Hùng**](https://github.com/Hung-23-kaido), [**Tô Bảo Hân**](https://github.com/tobaohan), [**Bùi Thế Dũng**](https://github.com/bui-the-dung), and [**Đặng Đức Anh**](https://github.com/2007ducanhdang).</sub>
 
 </div>
 
@@ -374,16 +374,21 @@ java -jar release\auction-server.jar
 - [Class diagram images](https://drive.google.com/drive/folders/1N_xzXZ_c1i6-L7C3Bl-t3bsYXWSXIsf2)
 - [Demo video](https://drive.google.com/file/d/1jm25PCK1x3LAd_zeir_PhlkSpqa3lszx/view)
 
-## Team & Credits
+### Team & Credits
 
 This project was designed and built by a team of four.
 
 | Member | Role | Contributions |
 | :--- | :--- | :--- |
-| **Nguyễn Hữu Hùng** | Core features and AI | Login and registration, AI chatbot, auction creation, balance changes, bidding, session ending, admin permissions |
-| **Tô Bảo Hân** | Networking and server | Network programming, server handling, multithreading, system state management, source-code management |
+| [**Nguyễn Hữu Hùng**](https://github.com/Hung-23-kaido) | Core features and AI | Login and registration, AI chatbot, auction creation, balance changes, bidding, session ending, admin permissions |
+| [**Tô Bảo Hân**](https://github.com/tobaohan) | Networking and server | Network programming, server handling, multithreading, system state management, source-code management |
 | [**Bùi Thế Dũng**](https://github.com/bui-the-dung) | Database and quality | Database design (`aivien`), database connectivity, password recovery by email, testing and debugging |
-| **Đặng Đức Anh** | UI/UX | JavaFX interface (login, lobby, room, dashboards) and interface design |
+| [**Đặng Đức Anh**](https://github.com/2007ducanhdang) | UI/UX | JavaFX interface (login, lobby, room, dashboards) and interface design |
+
+**Course:** Advanced Programming, Object-Oriented Design<br>
+**Repository:** [bui-the-dung/Realtime-Auction-JavaFX](https://github.com/bui-the-dung/Realtime-Auction-JavaFX)
+
+Thank you to everyone who contributed ideas, reviews, and testing during the project.
 
 **Course:** Advanced Programming, Object-Oriented Design<br>
 **Repository:** [bui-the-dung/Realtime-Auction-JavaFX](https://github.com/bui-the-dung/Realtime-Auction-JavaFX)
