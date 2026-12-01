@@ -9,13 +9,11 @@
 ![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?logo=mysql&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-multi--module-C71A36?logo=apachemaven&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
-![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-red)
+![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
 <sub>Built by **Nguyễn Hữu Hùng**, **Tô Bảo Hân**, **Bùi Thế Dũng** and **Đặng Đức Anh**.</sub>
 
 </div>
-
----
 
 ## Table of Contents
 
@@ -33,8 +31,6 @@
 12. [Team & Credits](#team--credits)
 13. [License](#license)
 14. [References](#references)
-
----
 
 ## Overview
 
@@ -143,37 +139,37 @@ The project is split into three Maven modules plus the AI folder:
 ## Repository Structure
 
 ```text
-Auction-System-OOD/
-├── pom.xml                                 # Parent POM (multi-module)
+Realtime-Auction-JavaFX/
+├── pom.xml                           # Parent POM (multi-module)
 ├── README.md
-├── DATABASE_SCHEMA_AND_DAO_GUIDE.md        # Database schema and DAO guide
+├── DATABASE_SCHEMA_AND_DAO_GUIDE.md  # Database schema and DAO guide
 ├── auction_system_functions.json
 ├── auction-common/
 │   └── src/main/java/com/auction/common/
-│       ├── dto/                            # Message, AuctionEndNotificationPayload, AutoBidRequest, ...
-│       ├── model/                          # User, AuctionRoom, Item, ...
-│       └── role/                           # UserRole
+│       ├── dto/                      # Message, AuctionEndNotificationPayload, AutoBidRequest, ...
+│       └── model/                    # User, AuctionRoom, Item, ...
+│       └── role/                     # UserRole
 ├── auction-server/
 │   └── src/main/
 │       ├── java/com/auction/server/
-│       │   ├── main/AuctionServer.java     # Entry point (port 5000)
-│       │   ├── handler/  network/  service/  dao/  config/  AI/  utils/
+│       │   ├── main/AuctionServer.java   # Entry point (port 5000)
+│       │   └── handler/ network/ service/ dao/ config/ AI/ utils/
 │       └── resources/
-│           ├── application.properties      # Database configuration
+│           ├── application.properties    # Database configuration
 │           ├── logback.xml
-│           └── database/init_db.sql        # MySQL schema
+│           └── database/init_db.sql      # MySQL schema
 ├── auction-client/
 │   └── src/main/
 │       ├── java/com/auction/client/
-│       │   ├── app/  core/  feature/  network/  service/  session/
-│       └── resources/                      # fxml/  css/  images/  logback.xml
+│       │   └── app/ core/ feature/ network/ service/ session/
+│       └── resources/                    # fxml/ css/ images/ logback.xml
 ├── Auction_AI/
-│   ├── ChatBot/                            # chatbot.py, requirements.txt, README.md
-│   └── AutoApprove/                        # train_logistic_regression.py, auction_model.pkl, Training_Data.csv
+│   ├── ChatBot/                          # chatbot.py, requirements.txt, README.md
+│   └── AutoApprove/                      # train_logistic_regression.py, auction_model.pkl, Training_Data.csv
 ├── release/
 │   ├── auction-server.jar
 │   ├── auction-client.jar
-│   └── client.properties                   # Client configuration
+│   └── client.properties                 # Client configuration
 ├── AuctionSystem_AllClasses_StarUML_Final.mdj
 └── system-overview.puml
 ```
@@ -203,8 +199,8 @@ git --version
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/25023189-bit/Auction-System-OOD.git
-cd Auction-System-OOD
+git clone https://github.com/25023189-bit/Realtime-Auction-JavaFX.git
+cd Realtime-Auction-JavaFX
 
 # 2. Create the database
 mysql -u root -p -e "CREATE DATABASE aivien;"
@@ -215,7 +211,7 @@ mysql -u root -p aivien < auction-server/src/main/resources/database/init_db.sql
 # 4. Set up the Python environment for the AI modules
 cd Auction_AI
 python -m venv .venv
-source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+source .venv/bin/activate       # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r ChatBot/requirements.txt
 cd ..
 
@@ -400,14 +396,14 @@ This project was designed and built by a team of four.
 | **Bùi Thế Dũng** | Database and quality | Database design (`aivien`), database connectivity, password recovery by e-mail, testing and debugging |
 | **Đặng Đức Anh** | UI/UX | JavaFX interface (login, lobby, room, dashboards) and interface design |
 
-**Course:** Advanced Programming, Object-Oriented Design  
-**Repository:** [25023189-bit/Auction-System-OOD](https://github.com/25023189-bit/Auction-System-OOD)
+**Course:** Advanced Programming, Object-Oriented Design
+**Repository:** [25023189-bit/Realtime-Auction-JavaFX](https://github.com/25023189-bit/Realtime-Auction-JavaFX)
 
 Thank you to everyone who contributed ideas, reviews and testing during the project.
 
 ## License
 
-This project is part of a university assignment. All rights reserved.
+Released under the [MIT License](LICENSE).
 
 ## References
 
